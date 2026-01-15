@@ -19,15 +19,39 @@
 \usepackage{algorithm}
 \usepackage{algorithmic}
 \usepackage[most]{tcolorbox}
+\usepackage[sfdefault,lining]{sourcesanspro}
+\usefonttheme[onlymath]{serif}
 
 % Configuración de gráficos
 \graphicspath{{images/}}
 
-% Colores personalizados para resaltar
-\definecolor{SuccessGreen}{RGB}{40,167,69}
-\definecolor{WarnOrange}{RGB}{255,152,0}
-% Color para cajas
-\definecolor{BoxBlue}{RGB}{8,48,107}
+% Paleta académica profesional
+\definecolor{DeepNavy}{HTML}{0B2F4A}
+\definecolor{SlateGray}{HTML}{3C4655}
+\definecolor{AccentTeal}{HTML}{0D9488}
+\definecolor{AccentAmber}{HTML}{E39B00}
+\definecolor{SoftSand}{HTML}{F5F1E8}
+
+% Colores utilizados en el contenido
+\definecolor{SuccessGreen}{HTML}{0D9488}
+\definecolor{WarnOrange}{HTML}{E39B00}
+\definecolor{UniBlue}{HTML}{0B2F4A}
+\definecolor{BoxBlue}{HTML}{15314C}
+
+% Ajustes de color para la interfaz beamer
+\setbeamercolor{normal text}{fg=SlateGray,bg=white}
+\setbeamercolor{structure}{fg=DeepNavy}
+\setbeamercolor{alerted text}{fg=AccentAmber}
+\setbeamercolor{frametitle}{fg=DeepNavy,bg=SoftSand}
+\setbeamercolor{title}{fg=DeepNavy}
+\setbeamercolor{subtitle}{fg=SlateGray}
+\setbeamercolor{section in toc}{fg=DeepNavy}
+\setbeamercolor{subsection in toc}{fg=SlateGray}
+\setbeamercolor{progress bar}{fg=AccentTeal,bg=SoftSand}
+\setbeamercolor{block title}{fg=DeepNavy,bg=SoftSand}
+\setbeamercolor{block body}{fg=SlateGray,bg=SoftSand!60}
+\setbeamercolor{itemize item}{fg=AccentTeal}
+\setbeamercolor{itemize subitem}{fg=AccentAmber}
 
 % Información del documento
 \title[GatingDRL]{A Reinforcement Learning--Based Approach\\ for Scheduling Time-Sensitive Networks}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.1.15)  15 JAN 2026 05:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.1.15)  15 JAN 2026 05:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -453,8 +453,17 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty (/
-usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty
+)) (/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/sansmathaccent.sty
+Package: sansmathaccent 2020/01/31
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2024/10/24 v3.43 KOMA-Script package (file load hooks)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2024/10/24 v3.43 KOMA-Script package (using LaTeX hooks)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2024/10/24 v3.43 KOMA-Script package (logo)
+))))) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty 
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
 )) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemisc.sty) (/usr/sh
 are/texlive/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty) (/usr/share/t
@@ -929,9 +938,164 @@ File: tikzlibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
 File: pgflibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
 Library (tcolorbox): 'tcbposter.code.tex' version '6.4.1'
-)) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+)) (/home/asus/texmf/tex/latex/sourcesanspro/sourcesanspro.sty
+Package: sourcesanspro 2018/05/19 v2.7 Adobe's Source Sans Pro typeface
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/usr/share/texl
+ive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks61
+\XKV@tempa@toks=\toks62
+)
+\XKV@depth=\count388
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+)) (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+(/usr/share/texlive/texmf-dist/tex/latex/ly1/ly1enc.def
+File: ly1enc.def 2022/06/11 v0.8 TeX 'n ANSI encoding (DPC/KB)
+Now handling font encoding LY1 ...
+... processing UTF-8 mapping file for font encoding LY1
+(/usr/share/texlive/texmf-dist/tex/latex/base/ly1enc.dfu
+File: ly1enc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A0 (decimal 160)
+   defining Unicode char U+00A1 (decimal 161)
+   defining Unicode char U+00A2 (decimal 162)
+   defining Unicode char U+00A3 (decimal 163)
+   defining Unicode char U+00A4 (decimal 164)
+   defining Unicode char U+00A5 (decimal 165)
+   defining Unicode char U+00A6 (decimal 166)
+   defining Unicode char U+00A7 (decimal 167)
+   defining Unicode char U+00AA (decimal 170)
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00AD (decimal 173)
+   defining Unicode char U+00AE (decimal 174)
+   defining Unicode char U+00B0 (decimal 176)
+   defining Unicode char U+00B5 (decimal 181)
+   defining Unicode char U+00B6 (decimal 182)
+   defining Unicode char U+00B7 (decimal 183)
+   defining Unicode char U+00BA (decimal 186)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00BC (decimal 188)
+   defining Unicode char U+00BD (decimal 189)
+   defining Unicode char U+00BE (decimal 190)
+   defining Unicode char U+00BF (decimal 191)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C4 (decimal 196)
+   defining Unicode char U+00C5 (decimal 197)
+   defining Unicode char U+00C6 (decimal 198)
+   defining Unicode char U+00C7 (decimal 199)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CB (decimal 203)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00CE (decimal 206)
+   defining Unicode char U+00CF (decimal 207)
+   defining Unicode char U+00D0 (decimal 208)
+   defining Unicode char U+00D1 (decimal 209)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D6 (decimal 214)
+   defining Unicode char U+00D8 (decimal 216)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DB (decimal 219)
+   defining Unicode char U+00DC (decimal 220)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00DE (decimal 222)
+   defining Unicode char U+00DF (decimal 223)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E4 (decimal 228)
+   defining Unicode char U+00E5 (decimal 229)
+   defining Unicode char U+00E6 (decimal 230)
+   defining Unicode char U+00E7 (decimal 231)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EB (decimal 235)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00EE (decimal 238)
+   defining Unicode char U+00EF (decimal 239)
+   defining Unicode char U+00F0 (decimal 240)
+   defining Unicode char U+00F1 (decimal 241)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F6 (decimal 246)
+   defining Unicode char U+00F8 (decimal 248)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FB (decimal 251)
+   defining Unicode char U+00FC (decimal 252)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+00FE (decimal 254)
+   defining Unicode char U+00FF (decimal 255)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0141 (decimal 321)
+   defining Unicode char U+0142 (decimal 322)
+   defining Unicode char U+0152 (decimal 338)
+   defining Unicode char U+0153 (decimal 339)
+   defining Unicode char U+0160 (decimal 352)
+   defining Unicode char U+0161 (decimal 353)
+   defining Unicode char U+0174 (decimal 372)
+   defining Unicode char U+0175 (decimal 373)
+   defining Unicode char U+0176 (decimal 374)
+   defining Unicode char U+0177 (decimal 375)
+   defining Unicode char U+0178 (decimal 376)
+   defining Unicode char U+017D (decimal 381)
+   defining Unicode char U+017E (decimal 382)
+   defining Unicode char U+0192 (decimal 402)
+   defining Unicode char U+0218 (decimal 536)
+   defining Unicode char U+0219 (decimal 537)
+   defining Unicode char U+021A (decimal 538)
+   defining Unicode char U+021B (decimal 539)
+   defining Unicode char U+0237 (decimal 567)
+   defining Unicode char U+02C6 (decimal 710)
+   defining Unicode char U+02DC (decimal 732)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+2020 (decimal 8224)
+   defining Unicode char U+2021 (decimal 8225)
+   defining Unicode char U+2022 (decimal 8226)
+   defining Unicode char U+2026 (decimal 8230)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2122 (decimal 8482)
+   defining Unicode char U+FB00 (decimal 64256)
+   defining Unicode char U+FB01 (decimal 64257)
+   defining Unicode char U+FB02 (decimal 64258)
+   defining Unicode char U+FB03 (decimal 64259)
+   defining Unicode char U+FB04 (decimal 64260)
+   defining Unicode char U+FB05 (decimal 64261)
+   defining Unicode char U+FB06 (decimal 64262)
+)))) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemeserif.sty)
+LaTeX Font Info:    Trying to load font information for T1+SourceSansPro-TLF on
+ input line 63.
+(/home/asus/texmf/tex/latex/sourcesanspro/T1SourceSansPro-TLF.fd
+File: T1SourceSansPro-TLF.fd 2020/01/19 (autoinst) Font definitions for T1/Sour
+ceSansPro-TLF.
+)
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 63.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 10.95pt on input line 63.
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count388
+\l__color_backend_stack_int=\count389
 \l__pdf_internal_box=\box101
 ) (./presentacion_GatingDRL.aux
 LaTeX Info: Redefining \. on input line 11.
@@ -939,24 +1103,31 @@ LaTeX Info: Redefining \% on input line 11.
 )
 \openout1 = `presentacion_GatingDRL.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 39.
-LaTeX Font Info:    ... okay on input line 39.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for LY1/ptm/m/n on input line 63.
+LaTeX Font Info:    Trying to load font information for LY1+ptm on input line 6
+3.
+(/usr/share/texlive/texmf-dist/tex/latex/ly1/ly1ptm.fd
+File: ly1ptm.fd 2001/02/01 font definitions for LY1/ptm using Berry names.
+)
+LaTeX Font Info:    ... okay on input line 63.
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -993,72 +1164,37 @@ LaTeX Font Info:    ... okay on input line 39.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count389
+\scratchcounter=\count390
 \scratchdimen=\dimen334
 \scratchbox=\box102
-\nofMPsegments=\count390
-\nofMParguments=\count391
-\everyMPshowfont=\toks61
-\MPscratchCnt=\count392
+\nofMPsegments=\count391
+\nofMParguments=\count392
+\everyMPshowfont=\toks63
+\MPscratchCnt=\count393
 \MPscratchDim=\dimen335
-\MPnumerator=\count393
-\makeMPintoPDFobject=\count394
-\everyMPtoPDFconversion=\toks62
+\MPnumerator=\count394
+\makeMPintoPDFobject=\count395
+\everyMPtoPDFconversion=\toks64
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+(/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+)
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
 (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 39.
+Package hyperref Info: Link coloring OFF on input line 63.
 (./presentacion_GatingDRL.out) (./presentacion_GatingDRL.out)
 \@outlinefile=\write5
 \openout5 = `presentacion_GatingDRL.out'.
 
-LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 39.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 39.
-\symnumbers=\mathgroup6
-\sympureletters=\mathgroup7
-LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmr/m/n on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> T1/cmss/b/n on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> T1/cmss/m/n on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> T1/cmss/m/n on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> T1/cmss/m/it on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> T1/cmss/m/it on input line 39.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> T1/cmtt/m/n on input line 39.
-LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 39.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> T1/cmr/b/n on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/cmss/b/n --> T1/cmss/b/n on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/cmss/m/n --> T1/cmss/b/n on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/cmss/m/it --> T1/cmss/b/it on input line 39.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/cmtt/m/n --> T1/cmtt/b/n on input line 39.
 
 (/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
 -English.dict
@@ -1084,39 +1220,73 @@ Dictionary: translator-numbers-dictionary, Language: English
 ry-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-LaTeX Info: Redefining \. on input line 39.
-LaTeX Info: Redefining \% on input line 39.
-\c@lstlisting=\count395
+LaTeX Info: Redefining \. on input line 63.
+LaTeX Info: Redefining \% on input line 63.
+\c@lstlisting=\count396
 (./presentacion_GatingDRL.nav)
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 63.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 6.0pt on input line 63.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 63.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 8.0pt on input line 63.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 14.4pt on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/b/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/bold/n' on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/bold/n' will be
+(Font)              scaled to size 14.4pt on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 12.0pt on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 87.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 10.0pt on input line 87.
 <images/img-000.jpg, id=69, 441.65pt x 482.80376pt>
 File: images/img-000.jpg Graphic file (type jpg)
 <use images/img-000.jpg>
-Package pdftex.def Info: images/img-000.jpg  used on input line 63.
+Package pdftex.def Info: images/img-000.jpg  used on input line 87.
 (pdftex.def)             Requested size: 46.84297pt x 51.21504pt.
 
-Overfull \vbox (15.63992pt too high) detected at line 63
+Overfull \vbox (15.63992pt too high) detected at line 87
  []
 
 
 
 [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <./images/img-000.jpg>] (./
-presentacion_GatingDRL.toc
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
+st/fonts/enc/dvips/sourcesanspro/a_emkxm5.enc} <./images/img-000.jpg>] (./prese
+ntacion_GatingDRL.toc
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 )
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/b/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/bold/n' on input line 96.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/bold/n' will be
+(Font)              scaled to size 12.0pt on input line 96.
 
+
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 96.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 4.0pt on input line 96.
 [2
 
 ]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 77.
-
+LaTeX Font Info:    Trying to load font information for U+msa on input line 101
+.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 77.
-
+LaTeX Font Info:    Trying to load font information for U+msb on input line 101
+.
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
@@ -1124,26 +1294,50 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 [3
 
 ]
-<images/img-001.png, id=102, 2880.7625pt x 2487.2925pt>
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/b/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/bold/n' on input line 128.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/bold/n' will be
+(Font)              scaled to size 10.95pt on input line 128.
+LaTeX Font Info:    Trying to load font information for TS1+SourceSansPro-TLF o
+n input line 128.
+(/home/asus/texmf/tex/latex/sourcesanspro/TS1SourceSansPro-TLF.fd
+File: TS1SourceSansPro-TLF.fd 2020/01/19 (autoinst) Font definitions for TS1/So
+urceSansPro-TLF.
+)
+LaTeX Font Info:    Font shape `TS1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `TS1/SourceSansPro-TLF/regular/n' on input line 128.
+LaTeX Font Info:    Font shape `TS1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 10.95pt on input line 128.
+LaTeX Font Info:    Font shape `TS1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `TS1/SourceSansPro-TLF/regular/n' on input line 128.
+LaTeX Font Info:    Font shape `TS1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 10.0pt on input line 128.
+<images/img-001.png, id=98, 2880.7625pt x 2487.2925pt>
 File: images/img-001.png Graphic file (type png)
 <use images/img-001.png>
-Package pdftex.def Info: images/img-001.png  used on input line 104.
-(pdftex.def)             Requested size: 143.56303pt x 123.95442pt.
+Package pdftex.def Info: images/img-001.png  used on input line 128.
+(pdftex.def)             Requested size: 143.16742pt x 123.61284pt.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/b/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/bold/n' on input line 128.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/bold/n' will be
+(Font)              scaled to size 10.0pt on input line 128.
 
 
 [4
 
- <./images/img-001.png (PNG copy)>]
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/sourcesanspro/a_5ponh6.enc} <./i
+mages/img-001.png (PNG copy)>]
 
 [5
 
 ]
-Underfull \hbox (badness 1009) in paragraph at lines 177--177
-[]\T1/cmss/m/n/10 Desarrollar un en-fo-que de apren-di-za-je
+Underfull \hbox (badness 2913) in paragraph at lines 201--201
+[]\T1/SourceSansPro-TLF/regular/n/10 Desarrollar un en-fo-que de apren-di-za-je
+
  []
 
 
-Overfull \vbox (24.87238pt too high) detected at line 177
+Overfull \vbox (26.08421pt too high) detected at line 201
  []
 
 
@@ -1159,6 +1353,15 @@ Overfull \vbox (24.87238pt too high) detected at line 177
 [8
 
 ]
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 249.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 9.0pt on input line 249.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/b/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/bold/n' on input line 249.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/bold/n' will be
+(Font)              scaled to size 9.0pt on input line 249.
+
 
 [9
 
@@ -1167,13 +1370,13 @@ Overfull \vbox (24.87238pt too high) detected at line 177
 [10
 
 ]
-<images/img-002.png, id=148, 2880.7625pt x 2487.2925pt>
+<images/img-002.png, id=139, 2880.7625pt x 2487.2925pt>
 File: images/img-002.png Graphic file (type png)
 <use images/img-002.png>
-Package pdftex.def Info: images/img-002.png  used on input line 263.
-(pdftex.def)             Requested size: 156.61821pt x 135.22646pt.
+Package pdftex.def Info: images/img-002.png  used on input line 287.
+(pdftex.def)             Requested size: 156.17865pt x 134.84692pt.
 
-Overfull \vbox (14.5289pt too high) detected at line 263
+Overfull \vbox (31.5592pt too high) detected at line 287
  []
 
 
@@ -1181,13 +1384,13 @@ Overfull \vbox (14.5289pt too high) detected at line 263
 [11
 
  <./images/img-002.png (PNG copy)>]
-<images/img-003.png, id=158, 3967.82375pt x 2409.0pt>
+<images/img-003.png, id=149, 3967.82375pt x 2409.0pt>
 File: images/img-003.png Graphic file (type png)
 <use images/img-003.png>
-Package pdftex.def Info: images/img-003.png  used on input line 271.
-(pdftex.def)             Requested size: 315.61606pt x 191.62119pt.
+Package pdftex.def Info: images/img-003.png  used on input line 295.
+(pdftex.def)             Requested size: 314.7079pt x 191.06981pt.
 
-Overfull \vbox (8.05022pt too high) detected at line 271
+Overfull \vbox (7.5497pt too high) detected at line 295
  []
 
 
@@ -1195,17 +1398,17 @@ Overfull \vbox (8.05022pt too high) detected at line 271
 [12
 
  <./images/img-003.png (PNG copy)>]
-<images/img-004.png, id=164, 1014.79124pt x 863.225pt>
+<images/img-004.png, id=155, 1014.79124pt x 863.225pt>
 File: images/img-004.png Graphic file (type png)
 <use images/img-004.png>
-Package pdftex.def Info: images/img-004.png  used on input line 301.
-(pdftex.def)             Requested size: 145.7551pt x 123.98555pt.
+Package pdftex.def Info: images/img-004.png  used on input line 325.
+(pdftex.def)             Requested size: 145.33702pt x 123.62991pt.
 
 
 [13
 
  <./images/img-004.png (PNG copy)>]
-Overfull \hbox (15.26883pt too wide) in paragraph at lines 331--331
+Overfull \hbox (19.0704pt too wide) in paragraph at lines 355--355
  [] 
  []
 
@@ -1214,7 +1417,7 @@ Overfull \hbox (15.26883pt too wide) in paragraph at lines 331--331
 [14
 
 ]
-Overfull \vbox (10.50276pt too high) detected at line 369
+Overfull \vbox (6.91951pt too high) detected at line 393
  []
 
 
@@ -1226,7 +1429,7 @@ Overfull \vbox (10.50276pt too high) detected at line 369
 [16
 
 ]
-Overfull \vbox (8.40959pt too high) detected at line 414
+Overfull \vbox (19.1737pt too high) detected at line 438
  []
 
 
@@ -1238,31 +1441,40 @@ Overfull \vbox (8.40959pt too high) detected at line 414
 [18
 
 ]
-<images/img-008.png, id=199, 2187.17125pt x 782.925pt>
+<images/img-008.png, id=188, 2187.17125pt x 782.925pt>
 File: images/img-008.png Graphic file (type png)
 <use images/img-008.png>
-Package pdftex.def Info: images/img-008.png  used on input line 484.
+Package pdftex.def Info: images/img-008.png  used on input line 508.
 (pdftex.def)             Requested size: 211.0874pt x 75.56134pt.
 
 
 [19
 
  <./images/img-008.png (PNG copy)>]
-<images/img-006.png, id=206, 1986.42125pt x 582.175pt>
+<images/img-006.png, id=195, 1986.42125pt x 582.175pt>
 File: images/img-006.png Graphic file (type png)
 <use images/img-006.png>
-Package pdftex.def Info: images/img-006.png  used on input line 512.
+Package pdftex.def Info: images/img-006.png  used on input line 536.
 (pdftex.def)             Requested size: 278.82452pt x 81.71713pt.
 
 
 [20
 
  <./images/img-006.png (PNG copy)>]
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/b/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/bold/n' on input line 568.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/bold/n' will be
+(Font)              scaled to size 8.0pt on input line 568.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 568.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 5.0pt on input line 568.
+
 
 [21
 
 ]
-Overfull \vbox (12.74446pt too high) detected at line 572
+Overfull \vbox (7.05023pt too high) detected at line 596
  []
 
 
@@ -1270,7 +1482,12 @@ Overfull \vbox (12.74446pt too high) detected at line 572
 [22
 
 ]
-Overfull \vbox (18.36115pt too high) detected at line 594
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `T1/SourceSansPro-TLF/regular/n' on input line 618.
+LaTeX Font Info:    Font shape `T1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 7.0pt on input line 618.
+
+Overfull \vbox (23.28735pt too high) detected at line 618
  []
 
 
@@ -1286,6 +1503,11 @@ Overfull \vbox (18.36115pt too high) detected at line 594
 [25
 
 ]
+LaTeX Font Info:    Font shape `TS1/SourceSansPro-TLF/m/n' aliased to
+(Font)              `TS1/SourceSansPro-TLF/regular/n' on input line 714.
+LaTeX Font Info:    Font shape `TS1/SourceSansPro-TLF/regular/n' will be
+(Font)              scaled to size 9.0pt on input line 714.
+
 
 [26
 
@@ -1306,13 +1528,13 @@ Overfull \vbox (18.36115pt too high) detected at line 594
 [30
 
 ]
-<images/img-010.png, id=274, 858.20625pt x 747.79375pt>
+<images/img-010.png, id=260, 858.20625pt x 747.79375pt>
 File: images/img-010.png Graphic file (type png)
 <use images/img-010.png>
-Package pdftex.def Info: images/img-010.png  used on input line 796.
-(pdftex.def)             Requested size: 129.35394pt x 112.71191pt.
+Package pdftex.def Info: images/img-010.png  used on input line 820.
+(pdftex.def)             Requested size: 128.98729pt x 112.39243pt.
 
-Overfull \vbox (14.91254pt too high) detected at line 796
+Overfull \vbox (13.80135pt too high) detected at line 820
  []
 
 
@@ -1320,28 +1542,28 @@ Overfull \vbox (14.91254pt too high) detected at line 796
 [31
 
  <./images/img-010.png (PNG copy)>]
-<images/img-012.png, id=281, 602.25pt x 401.5pt>
+<images/img-012.png, id=267, 602.25pt x 401.5pt>
 File: images/img-012.png Graphic file (type png)
 <use images/img-012.png>
-Package pdftex.def Info: images/img-012.png  used on input line 828.
-(pdftex.def)             Requested size: 108.20734pt x 72.13821pt.
-<images/img-016.png, id=282, 602.25pt x 401.5pt>
+Package pdftex.def Info: images/img-012.png  used on input line 852.
+(pdftex.def)             Requested size: 107.89488pt x 71.92992pt.
+<images/img-016.png, id=268, 602.25pt x 401.5pt>
 File: images/img-016.png Graphic file (type png)
 <use images/img-016.png>
-Package pdftex.def Info: images/img-016.png  used on input line 828.
-(pdftex.def)             Requested size: 108.20734pt x 72.13821pt.
-<images/img-014.png, id=283, 602.25pt x 401.5pt>
+Package pdftex.def Info: images/img-016.png  used on input line 852.
+(pdftex.def)             Requested size: 107.89488pt x 71.92992pt.
+<images/img-014.png, id=269, 602.25pt x 401.5pt>
 File: images/img-014.png Graphic file (type png)
 <use images/img-014.png>
-Package pdftex.def Info: images/img-014.png  used on input line 828.
-(pdftex.def)             Requested size: 108.20734pt x 72.13821pt.
-<images/img-018.png, id=284, 602.25pt x 401.5pt>
+Package pdftex.def Info: images/img-014.png  used on input line 852.
+(pdftex.def)             Requested size: 107.89488pt x 71.92992pt.
+<images/img-018.png, id=270, 602.25pt x 401.5pt>
 File: images/img-018.png Graphic file (type png)
 <use images/img-018.png>
-Package pdftex.def Info: images/img-018.png  used on input line 828.
-(pdftex.def)             Requested size: 108.20734pt x 72.13821pt.
+Package pdftex.def Info: images/img-018.png  used on input line 852.
+(pdftex.def)             Requested size: 107.89488pt x 71.92992pt.
 
-Overfull \vbox (35.06908pt too high) detected at line 828
+Overfull \vbox (33.84956pt too high) detected at line 852
  []
 
 
@@ -1350,28 +1572,28 @@ Overfull \vbox (35.06908pt too high) detected at line 828
 
  <./images/img-012.png (PNG copy)> <./images/img-016.png (PNG copy)> <./images/
 img-014.png (PNG copy)> <./images/img-018.png (PNG copy)>]
-<images/img-020.png, id=290, 517.935pt x 237.88875pt>
+<images/img-020.png, id=276, 517.935pt x 237.88875pt>
 File: images/img-020.png Graphic file (type png)
 <use images/img-020.png>
-Package pdftex.def Info: images/img-020.png  used on input line 860.
-(pdftex.def)             Requested size: 127.6104pt x 58.61176pt.
-<images/img-022.png, id=291, 516.93124pt x 479.7925pt>
+Package pdftex.def Info: images/img-020.png  used on input line 884.
+(pdftex.def)             Requested size: 127.23895pt x 58.44115pt.
+<images/img-022.png, id=277, 516.93124pt x 479.7925pt>
 File: images/img-022.png Graphic file (type png)
 <use images/img-022.png>
-Package pdftex.def Info: images/img-022.png  used on input line 860.
-(pdftex.def)             Requested size: 63.14912pt x 58.6122pt.
-<images/img-024.png, id=292, 524.96124pt x 452.69125pt>
+Package pdftex.def Info: images/img-022.png  used on input line 884.
+(pdftex.def)             Requested size: 62.95982pt x 58.4365pt.
+<images/img-024.png, id=278, 524.96124pt x 452.69125pt>
 File: images/img-024.png Graphic file (type png)
 <use images/img-024.png>
-Package pdftex.def Info: images/img-024.png  used on input line 860.
-(pdftex.def)             Requested size: 67.967pt x 58.61015pt.
-<images/img-026.png, id=293, 526.96875pt x 790.955pt>
+Package pdftex.def Info: images/img-024.png  used on input line 884.
+(pdftex.def)             Requested size: 67.76674pt x 58.43747pt.
+<images/img-026.png, id=279, 526.96875pt x 790.955pt>
 File: images/img-026.png Graphic file (type png)
 <use images/img-026.png>
-Package pdftex.def Info: images/img-026.png  used on input line 860.
-(pdftex.def)             Requested size: 39.04652pt x 58.607pt.
+Package pdftex.def Info: images/img-026.png  used on input line 884.
+(pdftex.def)             Requested size: 38.93396pt x 58.43802pt.
 
-Overfull \vbox (8.0166pt too high) detected at line 860
+Overfull \vbox (6.86737pt too high) detected at line 884
  []
 
 
@@ -1392,13 +1614,13 @@ img-024.png (PNG copy)> <./images/img-026.png (PNG copy)>]
 [36
 
 ]
-<images/img-028.png, id=314, 1389.19pt x 859.21pt>
+<images/img-028.png, id=300, 1389.19pt x 859.21pt>
 File: images/img-028.png Graphic file (type png)
 <use images/img-028.png>
-Package pdftex.def Info: images/img-028.png  used on input line 980.
-(pdftex.def)             Requested size: 309.79861pt x 191.60954pt.
+Package pdftex.def Info: images/img-028.png  used on input line 1004.
+(pdftex.def)             Requested size: 308.90833pt x 191.0589pt.
 
-Overfull \vbox (8.03857pt too high) detected at line 980
+Overfull \vbox (7.53879pt too high) detected at line 1004
  []
 
 
@@ -1411,16 +1633,11 @@ Overfull \vbox (8.03857pt too high) detected at line 980
 
 ]
 
-LaTeX Font Warning: Font shape `T1/cmss/b/n' undefined
-(Font)              using `T1/cmss/m/n' instead on input line 1040.
-
-
-
 [39
 
 ]
-Underfull \hbox (badness 1097) in paragraph at lines 1064--1064
-[]|\T1/cmss/b/n/10.95 Maskable PPO con com-ple-ji-dad
+Underfull \hbox (badness 6477) in paragraph at lines 1088--1088
+[]|\T1/SourceSansPro-TLF/regular/n/10.95 Maskable PPO con com-ple-ji-dad
  []
 
 
@@ -1436,6 +1653,10 @@ Underfull \hbox (badness 1097) in paragraph at lines 1064--1064
 [42
 
 ]
+Overfull \vbox (5.26851pt too high) detected at line 1140
+ []
+
+
 
 [43
 
@@ -1444,7 +1665,7 @@ Underfull \hbox (badness 1097) in paragraph at lines 1064--1064
 [44
 
 ]
-Overfull \vbox (25.39288pt too high) detected at line 1177
+Overfull \vbox (32.28291pt too high) detected at line 1201
  []
 
 
@@ -1463,8 +1684,8 @@ Overfull \vbox (25.39288pt too high) detected at line 1177
 
 [48
 
-]
-Overfull \vbox (31.60797pt too high) detected at line 1238
+{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
+Overfull \vbox (34.30688pt too high) detected at line 1262
  []
 
 
@@ -1497,58 +1718,41 @@ LaTeX Info: Redefining \% on input line 11.
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
 Package rerunfilecheck Info: File `presentacion_GatingDRL.out' has not changed.
 
 (rerunfilecheck)             Checksum: 7BFC9A10ECDDCB5212861AE01FD8AAFB;602.
  ) 
 Here is how much of TeX's memory you used:
- 34223 strings out of 475043
- 712778 string characters out of 5763019
- 1106011 words of memory out of 5000000
- 56468 multiletter control sequences out of 15000+600000
- 589744 words of font info for 106 fonts, out of 8000000 for 9000
+ 35177 strings out of 475043
+ 735150 string characters out of 5763019
+ 1118284 words of memory out of 5000000
+ 57364 multiletter control sequences out of 15000+600000
+ 727961 words of font info for 119 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 102i,16n,123p,1932b,990s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1095.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss0900.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi0700.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0700.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1000.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi0600.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0600.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx0800.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi0800.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsi1095.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0900.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx0900.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1000.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss1000.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcss1095.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1095.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1095.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1200.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0800.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1000.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1200.600p
-k> </home/asus/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecsx1440.600p
-k></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbo
-ls/msam10.pfb>
-Output written on presentacion_GatingDRL.pdf (51 pages, 2048222 bytes).
+ 128i,16n,123p,1932b,1064s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/adobe/sourcesanspro/SourceSansPro-
+Bold.pfb></usr/share/texlive/texmf-dist/fonts/type1/adobe/sourcesanspro/SourceS
+ansPro-Regular.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx
+7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/tex
+mf/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on presentacion_GatingDRL.pdf (51 pages, 2087376 bytes).
 PDF statistics:
- 1226 PDF objects out of 1440 (max. 8388607)
- 410 compressed objects within 5 object streams
+ 499 PDF objects out of 1000 (max. 8388607)
+ 354 compressed objects within 4 object streams
  108 named destinations out of 1000 (max. 500000)
  312 words of extra memory for PDF output out of 10000 (max. 10000000)
 
