@@ -1,0 +1,1302 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ============================================
+% COLORES EXACTOS DEL ORIGINAL
+% ============================================
+\usepackage{xcolor}
+\definecolor{UniBlue}{RGB}{0,51,102}      % #003366 - Color principal
+\definecolor{UniDarkBlue}{RGB}{0,38,76}   % #00264c
+\definecolor{UniNavy}{RGB}{0,25,51}       % #001933
+
+% ============================================
+% TEMA Y CONFIGURACIÓN
+% ============================================
+\usetheme{Madrid}
+\usecolortheme[named=UniBlue]{structure}
+
+% Colores personalizados para coincidir exactamente
+\setbeamercolor{palette primary}{bg=UniBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=UniBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=UniBlue,fg=white}
+\setbeamercolor{palette quaternary}{bg=UniBlue,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary,fg=white}
+\setbeamercolor{frametitle}{bg=UniBlue,fg=white}
+\setbeamercolor{title}{bg=UniBlue,fg=white}
+\setbeamercolor{structure}{fg=UniBlue}
+\setbeamercolor{section in toc}{fg=UniBlue}
+\setbeamercolor{subsection in toc}{fg=UniBlue}
+\setbeamercolor{block title}{bg=UniBlue,fg=white}
+\setbeamercolor{block body}{bg=UniBlue!10,fg=black}
+\setbeamercolor{block title alerted}{bg=red!70!black,fg=white}
+\setbeamercolor{block body alerted}{bg=red!10,fg=black}
+\setbeamercolor{block title example}{bg=UniBlue!70,fg=white}
+\setbeamercolor{block body example}{bg=UniBlue!5,fg=black}
+\setbeamercolor{item}{fg=UniBlue}
+\setbeamercolor{subitem}{fg=UniBlue}
+\setbeamercolor{author in head/foot}{bg=UniBlue,fg=white}
+\setbeamercolor{title in head/foot}{bg=UniDarkBlue,fg=white}
+\setbeamercolor{date in head/foot}{bg=UniNavy,fg=white}
+
+% ============================================
+% PAQUETES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{adjustbox}
+
+% Configuración de gráficos
+\graphicspath{{images/}}
+
+% ============================================
+% INFORMACIÓN DEL DOCUMENTO
+% ============================================
+\title{A Reinforcement Learning--Based Approach for Scheduling\\Time-Sensitive Networks}
+\subtitle{GatingDRL Framework}
+\author{Juan Martín Paz Ussa \and Angela María Romero Arias}
+\institute{Universidad del Cauca\\Departamento de Telemática\\[0.5em]Director: Oscar Mauricio Caicedo Rendón}
+\date{October 31, 2025}
+
+% ============================================
+% FOOTER PERSONALIZADO (EXACTO)
+% ============================================
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+    \usebeamerfont{author in head/foot}J. Paz \& A. Romero (Universidad del Cauca)
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}GatingDRL: RL para Scheduling TSN
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{author in head/foot}%
+    \usebeamerfont{date in head/foot}October 31, 2025\hspace*{2em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% Quitar barra de navegación
+\setbeamertemplate{navigation symbols}{}
+
+% Tamaño de fuente para items
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\scriptsize}
+
+% Reducir espaciado en itemize/enumerate
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+
+% Reducir espaciado en bloques
+\addtobeamertemplate{block begin}{}{\vspace{-0.5ex}}
+\addtobeamertemplate{block end}{\vspace{-0.5ex}}{}
+
+\begin{document}
+
+% ============================================
+% SLIDE 1: TÍTULO
+% ============================================
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ============================================
+% SLIDE 2: AGENDA
+% ============================================
+\begin{frame}{Agenda}
+\tableofcontents
+\end{frame}
+
+% ============================================
+% SECCIÓN 1: INTRODUCCIÓN
+% ============================================
+\section{Introducción}
+
+% SLIDE 3
+\begin{frame}{Contexto: Time-Sensitive Networking (TSN)}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{¿Qué es TSN?}}
+\vspace{0.3em}
+\begin{itemize}
+    \item Estándares IEEE 802.1 para comunicación determinista
+    \item Requisitos estrictos de latencia y jitter
+    \item \textbf{Aplicaciones críticas:}
+    \begin{itemize}
+        \item Automatización industrial
+        \item Robótica colaborativa
+        \item Automoción
+        \item Telemedicina
+    \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{img-001.png}
+    \caption{Arquitectura TSN según IEEE 802.1Qcc}
+\end{figure}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 4
+\begin{frame}{IEEE 802.1Qbv: Time-Aware Shaper}
+\textbf{\textcolor{UniBlue}{Mecanismo clave:}}
+\begin{itemize}
+    \item \textbf{Gate Control Lists (GCL):} Definen ventanas de transmisión
+    \item Control temporal preciso por puerto y cola
+    \item Evita colisiones y garantiza latencias acotadas
+\end{itemize}
+
+\vspace{0.5em}
+
+\begin{alertblock}{Desafío del Scheduling TSN}
+\begin{itemize}
+    \item Asignar slots temporales a flujos periódicos
+    \item Satisfacer restricciones de:
+    \begin{enumerate}
+        \item Aislamiento temporal (sin solapamientos)
+        \item Capacidad de enlace
+        \item Deadlines extremo a extremo
+    \end{enumerate}
+    \item \textbf{Problema NP-completo}
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+% SLIDE 5
+\begin{frame}{Problemática}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{Métodos Tradicionales}}
+\vspace{0.2em}
+\begin{itemize}
+    \item \textbf{ILP/SMT:} Exactos pero exponenciales
+    \begin{itemize}
+        \item Tiempo: minutos a horas
+        \item No escalables
+    \end{itemize}
+    \item \textbf{Heurísticas:} Más rápidos
+    \begin{itemize}
+        \item Solo 90\% de casos resueltos
+        \item Alta complejidad de implementación
+    \end{itemize}
+    \item \textbf{ML tradicional:}
+    \begin{itemize}
+        \item Requieren reentrenamiento por topología
+        \item Degradación con crecimiento de red
+    \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{Requisitos Industriales}}
+\vspace{0.2em}
+\begin{itemize}
+    \item Reconfiguración dinámica
+    \item Tiempos de respuesta en segundos
+    \item Adaptabilidad a cambios
+    \item Escalabilidad
+\end{itemize}
+
+\vspace{0.5em}
+
+\begin{exampleblock}{Oportunidad}
+Desarrollar un enfoque de aprendizaje que reduzca complejidad, mantenga calidad y permita reconfiguración online.
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 6
+\begin{frame}{Objetivos del Trabajo}
+\begin{block}{Objetivo General}
+Desarrollar un framework de \textbf{Deep Reinforcement Learning} para scheduling TSN que mantenga viabilidad en \textbf{tiempo real}.
+\end{block}
+
+\vspace{0.5em}
+
+\textbf{\textcolor{UniBlue}{Contribuciones Principales:}}
+\begin{enumerate}
+    \item \textbf{Modelo DRL con máscaras de factibilidad}
+    \begin{itemize}
+        \item Agente PPO (Proximal Policy Optimization)
+        \item Máscaras de acción para restricciones IEEE 802.1Qbv
+    \end{itemize}
+    \item \textbf{Representación del estado y extracción de características}
+    \begin{itemize}
+        \item Extractor neuronal con codificación Fourier
+        \item Modo graph-aware opcional (GATv2 + Transformer)
+    \end{itemize}
+    \item \textbf{Validación y exportación a GCL}
+    \begin{itemize}
+        \item Traducción automática a Gate Control Lists
+        \item Generación de artefactos OMNeT++/INET
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+% ============================================
+% SECCIÓN 2: TRABAJO RELACIONADO
+% ============================================
+\section{Trabajo Relacionado}
+
+% SLIDE 7
+\begin{frame}{Estado del Arte en Scheduling TSN}
+\begin{center}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+\textbf{Enfoque} & \textbf{Método} & \textbf{Runtime (s)} & \textbf{Latencia ($\mu$s)} & \textbf{Complejidad} \\
+\midrule
+ILP & [4] & 0 -- 160 & -- & 10/10 \\
+ILP & [?] & 30 -- 100 & -- & 5/10 \\
+\midrule
+DRL & [2] & -- & 5--7 & 9/10 \\
+DRL & [3] & 0 -- 2500 & $<$ 25 & 9/10 \\
+RL+PSO & [?] & 570 -- 750 & 2000 -- 6000 & 7/10 \\
+\midrule
+Heurística & [?] & $<$ 100 ms & 100 -- 500 & 6/10 \\
+GRASP & [?] & 21 -- 534 & 1000 -- 7000 & 6/10 \\
+Tabú Search & [?] & 0 -- 11520 & -- & 8/10 \\
+\midrule
+SMT/MIP & [5] & 0.01 -- 36000 & -- & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.3em}
+\begin{itemize}
+    \item \textbf{ILP:} Óptimos pero intratables ($>$ horas para escenarios grandes)
+    \item \textbf{Heurísticas:} Polinomiales pero sin garantías
+    \item \textbf{ML/DRL:} Promisorio pero requiere reentrenamiento
+    \item \textbf{Gap:} Necesidad de enfoque adaptativo con complejidad polinomial
+\end{itemize}
+\end{frame}
+
+% ============================================
+% SECCIÓN 3: GATINGDRL FRAMEWORK
+% ============================================
+\section{GatingDRL Framework}
+
+% SLIDE 8
+\begin{frame}{Visión General: GatingDRL}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{Características Clave:}}
+\begin{itemize}
+    \item Framework DRL para TSN scheduling
+    \item Basado en \textbf{Maskable PPO}
+    \item Aprendizaje de políticas de transmisión
+    \item Exportación automática a GCL
+    \item Validación en OMNeT++/INET
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{\textcolor{UniBlue}{Ventajas:}}
+\begin{itemize}
+    \item Complejidad polinomial $O(K_{ops}^2)$
+    \item Inferencia: \textbf{0.6--3.3 segundos}
+    \item Latencias: \textbf{11--66 $\mu$s}
+    \item Reconfiguración online
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{img-003.png}
+    \caption{Posición de GatingDRL en arquitectura TSN}
+\end{figure}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 9
+\begin{frame}{Arquitectura GatingDRL}
+\begin{center}
+    \includegraphics[width=0.85\textwidth,height=0.75\textheight,keepaspectratio]{img-004.png}
+\end{center}
+\end{frame}
+
+% SLIDE 10
+\begin{frame}{Capa 1: TSN Configuration}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{Módulo Topology:}}
+\begin{itemize}
+    \item Grafo dirigido $G = (N, E)$
+    \item Nodos: switches y sistemas extremos
+    \item Enlaces: transmisión dirigida
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{\textcolor{UniBlue}{Módulo Flows:}}
+\begin{itemize}
+    \item Flujos periódicos time-triggered
+    \item Parámetros: período, deadline, payload
+    \item Hiperperíodo: $H = \text{lcm}\{P_f\}$
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{img-006.png}
+    \caption{Ejemplo de topología TSN como grafo}
+\end{figure}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 11
+\begin{frame}{Modelo de Tráfico Time-Triggered}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parámetro} & \textbf{Valor/Rango} \\
+\midrule
+Período $P_f$ & \{1000, 2000, 3000, 4000\} $\mu$s \\
+Payload $L_f$ & 64--1518 B \\
+Desfase inicial $o_f$ & Calculado durante scheduling \\
+Jitter & $\approx$ 1 $\mu$s \\
+Hiperperíodo $H$ & $\text{lcm}\{P_f\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+
+\textbf{\textcolor{UniBlue}{Características:}}
+\begin{itemize}
+    \item Generación cíclica de tramas con tamaño máximo predefinido
+    \item Repetición periódica en hiperperíodo
+    \item Parametrizable según dominio de aplicación
+\end{itemize}
+\end{frame}
+
+% SLIDE 12
+\begin{frame}{Capa 2: RL Environment}
+\scriptsize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{Módulo State:}}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Vector de 28 dimensiones
+    \item Contexto global + 5 flujos candidatos
+\end{itemize}
+
+\textbf{\textcolor{UniBlue}{Módulo Masking:}}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Máscaras binarias de acción
+    \item Filtrado de acciones inválidas
+\end{itemize}
+
+\textbf{\textcolor{UniBlue}{Módulo Constraints:}}
+\\C1: Aislamiento temporal $\bullet$ C2: Capacidad $\bullet$ C3: Deadline E2E
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{\textcolor{UniBlue}{Módulo Simulation:}}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Orquesta scheduling / Ejecuta acciones
+    \item Valida restricciones / Asigna recompensas
+\end{itemize}
+
+\textbf{\textcolor{UniBlue}{Módulo Action Processing:}}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Transforma acciones discretas
+    \item Params: guard band, espaciamiento, flujo
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 13
+\begin{frame}{Restricciones de Scheduling TSN (1/2)}
+\footnotesize
+\begin{block}{C1: No solapamiento de tramas}
+\vspace{-0.7em}
+\[
+I_i \cap I_j = \emptyset \;\Leftrightarrow\; (\tau_j \geq \tau_i + d_i) \text{ o } (\tau_i \geq \tau_j + d_j)
+\]
+\end{block}
+\begin{block}{C2: Separación en conmutadores}
+\vspace{-0.7em}
+\[
+a_{k+1}^s - a_k^s \geq g^s \quad (g^s = \text{gap mínimo})
+\]
+\end{block}
+\begin{block}{C3: Banda de guarda determinada por RL}
+\vspace{-0.5em}
+\[
+g_e = \gamma_e \cdot d_{\max} \quad \text{con } \gamma_e \in \{0.50, 0.75, 1.00, 1.50, 2.00\}
+\]
+\end{block}
+\end{frame}
+
+% SLIDE 14
+\begin{frame}{Restricciones de Scheduling TSN (2/2)}
+\begin{block}{Regla unificada de inicio:}
+\[
+\tau_{f,h} = \max\{B_e(t), a_k^s + g^s, \text{ready}_{f,h}\}
+\]
+\end{block}
+
+\textbf{Donde:}
+\begin{itemize}
+    \item $B_e(t)$: instante hasta el cual el enlace $e$ sigue ocupado
+    \item $a_k^s + g^s$: llegada de la trama previa al conmutador más su separación
+    \item $\text{ready}_{f,h}$: instante en que la trama está lista (generación o final del salto anterior)
+\end{itemize}
+
+\vspace{0.3em}
+
+\begin{block}{Garantías:}
+\begin{enumerate}
+    \item Ninguna transmisión se solapa en el mismo enlace
+    \item Los conmutadores respetan los requisitos físicos de separación
+    \item Cada flujo conserva su periodicidad exacta en el hiperperíodo $H$
+\end{enumerate}
+\end{block}
+\end{frame}
+
+% SLIDE 15
+\begin{frame}{Capa 3: Redes Neuronales}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Arquitectura Actor-Crítico}
+\begin{itemize}
+    \item \textbf{Actor:} Genera política $\pi_\theta(a|s, m)$
+    \item \textbf{Crítico:} Estima $V_\phi(s)$
+    \item Feature extractor compartido
+\end{itemize}
+\end{block}
+
+\begin{block}{Extractor Vectorial:}
+\begin{itemize}
+    \item Codificación Fourier (4 bandas)
+    \item Bloques residuales
+    \item Salida: 128 dimensiones
+\end{itemize}
+\end{block}
+
+\begin{block}{Extractor HATS (opcional)}
+GATv2 (3 capas) + Transformer (4 capas) + contexto escalar $\rightarrow$ 512 dim
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{img-008.png}
+    \caption{Extractor vectorial con codificación sinusoidal}
+\end{figure}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 16
+\begin{frame}{Feature Extractors}
+\begin{center}
+    \includegraphics[width=0.7\textwidth,height=0.5\textheight,keepaspectratio]{img-010.png}
+\end{center}
+\vspace{-0.5em}
+\begin{center}
+\footnotesize Figure: Extractor HATS: procesamiento jerárquico con GATv2 y Transformer
+\end{center}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item \textbf{Bloque GATv2:} Atención en grafo de red (256 dim)
+    \item \textbf{Transformer:} Codificación de ruta restante (128 dim)
+    \item \textbf{Contexto escalar:} Atributos agregados (64 dim) / \textbf{Fusión:} Embedding final
+\end{itemize}
+\end{frame}
+
+% SLIDE 17
+\begin{frame}{Representación del Estado}
+\begin{center}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+\textbf{Estado} & \textbf{Dim.} & \textbf{Significado} & \textbf{Normalización} \\
+\midrule
+\multicolumn{4}{l}{\textbf{A. Bloque global (3 dim)}} \\
+$t_{\text{sim}}$ & 1 & Tiempo simulado & $t/10{,}000$ \\
+$\rho_{\text{done}}$ & 1 & Flujos completados & $N_{\text{done}}/N_{\text{tot}}$ \\
+$c$ & 1 & Nivel de curriculum & $N_{\text{act}}/N_{\text{tot}}$ \\
+\midrule
+\multicolumn{4}{l}{\textbf{B. Cinco flujos candidatos (5×5 = 25 dim)}} \\
+$P_i$ & 5 & Período normalizado & $P_i/10{,}000$ \\
+$L_i$ & 5 & Carga útil relativa & $L_i/1{,}518$ \\
+$h_i$ & 5 & Progreso en ruta & $h_i/H_i$ \\
+$w_i$ & 5 & Espera en cola & $\min((t - t_i^*)/P_i, 1)$ \\
+$u_i$ & 5 & Urgencia & $1 - \Delta_i/P_i$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.3em}
+\begin{itemize}
+    \item \textbf{Ordenamiento:} mayor espera $\rightarrow$ mayor urgencia $\rightarrow$ menor carga
+    \item Todos los valores en $[0, 1]$
+\end{itemize}
+\end{frame}
+
+% SLIDE 18
+\begin{frame}{Espacio de Acciones}
+\begin{center}
+\begin{tabular}{ccp{6cm}}
+\toprule
+\textbf{Dim.} & \textbf{Card.} & \textbf{Decisión} \\
+\midrule
+$a_0$ & 5 & Factor de banda de guarda: \{0.5, 0.75, 1.0, 1.5, 2.0\} \\
+$a_1$ & 4 & Gap mínimo en switches: \{0.5, 1.0, 1.5, 2.0\} $\mu$s \\
+$a_2$ & 5 & Índice de flujo candidato $\in \{0, \ldots, 4\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{block}{Máscaras dinámicas}
+\begin{itemize}
+    \item Aplicadas en cada paso de decisión
+    \item Desactivan acciones inviables (e.g., guard bands altos en primer hop)
+    \item Garantizan factibilidad sin constraint programming explícito
+\end{itemize}
+\end{block}
+\end{frame}
+
+% SLIDE 19
+\begin{frame}{Función de Recompensa}
+\footnotesize
+\begin{block}{Recompensa por hop programado:}
+\vspace{-0.5em}
+\[
+r_t = 1 - 0.05 \frac{g_i}{P_i} + r_{\text{sel}}(f_i) \quad \text{donde} \quad
+r_{\text{sel}}(f_i) = 0.15\left(1 - \frac{P_i}{10{,}000}\right) + 0.15\left(1 - \frac{L_i}{L_{\max}}\right) + 0.15\left(\frac{H - h_i}{H_i}\right)
+\]
+\end{block}
+\begin{itemize}\setlength{\itemsep}{1pt}
+    \item \textbf{Bonificación flujo completado:} $r_{\text{flow}} = +2$ \quad \textbf{Episodio exitoso:} $r_{\text{ep}} = 5c$
+    \item \textbf{Penalización por violación:} $r = -1$ (termina episodio)
+\end{itemize}
+\begin{block}{Objetivos de la recompensa}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+    \item Minimizar bandas de guarda
+    \item Priorizar flujos urgentes, cortos y ligeros
+    \item Maximizar completitud de flujos
+\end{enumerate}
+\end{block}
+\end{frame}
+
+% SLIDE 20
+\begin{frame}{Entrenamiento: Maskable PPO}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\begin{block}{Hiperparámetros:}
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+Learning rate & $10^{-4}$ \\
+Rollout & 2048 \\
+Batch / Épocas & 64 / 10 \\
+Clip & 0.10 \\
+$\gamma$ / $\lambda$ & 0.99 / 0.95 \\
+Entropía & 0.02 \\
+Entornos & 8 paralelos \\
+Curriculum & +0.05 cada 3 éxitos \\
+\bottomrule
+\end{tabular}
+\end{block}
+\end{column}
+\begin{column}{0.52\textwidth}
+\begin{block}{Componentes Clave:}
+\begin{enumerate}
+    \item \textbf{Actor-crítico compartido}
+    \begin{itemize}
+        \item Mismo extractor de features
+        \item Distribuciones categóricas
+    \end{itemize}
+    \item \textbf{Máscaras dinámicas}
+    \begin{itemize}
+        \item Recalculadas cada paso
+        \item Pérdida PPO solo en válidas
+    \end{itemize}
+    \item \textbf{Curriculum adaptativo}
+    \begin{itemize}
+        \item Inicia con 25\% de flujos
+        \item +5\% tras 3 éxitos
+        \item Estabiliza gradientes
+    \end{itemize}
+    \item \textbf{Inferencia determinística}
+    \begin{itemize}
+        \item $\arg\max$ política
+        \item Fallback FIFO
+    \end{itemize}
+\end{enumerate}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 21
+\begin{frame}{Algoritmo DRL-Scheduler}
+\begin{algorithmic}[1]
+\STATE \textbf{procedure} Train($N_{\text{epi}}$)
+\STATE \hspace{1em}Inicializar $\theta$, $\phi$; $c_1 \leftarrow 0.25$
+\STATE \hspace{1em}\textbf{for} $k = 1$ to $N_{\text{epi}}$ \textbf{do}
+\STATE \hspace{2em}Reiniciar entorno con complejidad $c_k$
+\STATE \hspace{2em}\textbf{while} quede al menos un hop no planificado \textbf{do}
+\STATE \hspace{3em}Obtener $(s, m)$
+\STATE \hspace{3em}Muestrear $a \sim \pi_\theta(\cdot | s, m)$
+\STATE \hspace{3em}Ejecutar $a$; recibir $(s', r)$ y registrar transición
+\STATE \hspace{2em}\textbf{end while}
+\STATE \hspace{2em}Actualizar $\theta$, $\phi$ con PPO (clip = 0.1)
+\STATE \hspace{2em}\textbf{if} 3 episodios válidos consecutivos \textbf{then}
+\STATE \hspace{3em}$c_{k+1} \leftarrow \min(c_k + 0.05, 1)$
+\STATE \hspace{2em}\textbf{end if}
+\STATE \hspace{1em}\textbf{end for}
+\STATE \textbf{end procedure}
+\end{algorithmic}
+\end{frame}
+
+% SLIDE 22
+\begin{frame}{Capa 4: Output (1/2)}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Módulo Schedule:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Estructura de datos del schedule
+    \item Asignaciones temporales / Métodos de exportación
+\end{itemize}
+\end{block}
+\begin{block}{Módulo Metrics:}
+Scheduling: Makespan, Tasa completitud, Retardo promedio\\
+RL: Recompensa por episodio, Tasa de éxito
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Módulo Export:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Conversión a formato .ini
+    \item Archivos OMNeT++/INET
+    \item Configuración de colas
+    \item GCL por switch
+\end{itemize}
+\end{block}
+
+\begin{block}{Módulo Visualization:}
+\begin{itemize}
+    \item Diagramas de Gantt interactivos
+    \item Visualización de GCL
+    \item Timeline por enlace
+    \item Verificación visual
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 23
+\begin{frame}{Capa 4: Output (2/2)}
+\begin{block}{Generación de Gate Control List}
+Al concluir episodio exitoso: detección de huecos $>$ 30 $\mu$s entre tramas consecutivas $\rightarrow$ inserción de tráfico best-effort $\rightarrow$ exportación a OMNeT++
+\end{block}
+
+\vspace{0.3em}
+
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Características principales:}
+\begin{itemize}
+    \item Exportación automática a OMNeT++/INET
+    \item Formato .ini compatible
+    \item GCL por switch y puerto
+    \item Configuración de colas 802.1Qbv
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Validación del schedule:}
+\begin{itemize}
+    \item Verificación de restricciones temporales
+    \item Detección de colisiones
+    \item Análisis de utilización de enlace
+    \item Visualización interactiva en HTML
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================
+% SECCIÓN 4: EVALUACIÓN EXPERIMENTAL
+% ============================================
+\section{Evaluación Experimental}
+
+% SLIDE 24
+\begin{frame}{Setup Experimental}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Hardware:}
+\begin{itemize}
+    \item Ubuntu 24.04 LTS
+    \item Intel Core i5-1135G7
+    \item 8 GB RAM DDR4
+\end{itemize}
+\end{block}
+
+\begin{block}{Software:}
+\begin{itemize}
+    \item Python 3.12.7
+    \item PyTorch 2.6.0
+    \item Stable-Baselines3 2.6.0
+    \item PyTorch Geometric 2.6.1
+    \item OMNeT++ + INET 4.4+
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Validación TSN:}
+\begin{itemize}
+    \item OMNeT++: simulador eventos discretos
+    \item INET 4.4+: soporte IEEE 802.1Qbv
+    \item Time-Aware Shaper nativo
+    \item Exportación automática de GCL
+    \item Visualizador integrado
+\end{itemize}
+\end{block}
+
+\begin{block}{Ventaja OMNeT++}
+\begin{itemize}
+    \item Arquitectura modular
+    \item Trazas y estadísticas
+    \item Validación de latencias
+    \item Verificación de restricciones
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 25
+\begin{frame}{Escenarios de Evaluación}
+\begin{block}{Tres dimensiones de prueba:}
+\begin{enumerate}
+    \item \textbf{Perfiles de tráfico determinista:}
+    \begin{itemize}
+        \item Control de movimiento (31--250 $\mu$s, 60--150 B)
+        \item E/S cíclica rápida (500--1000 $\mu$s, 20--100 B)
+        \item Tráfico de seguridad (4--20 ms, 32--128 B)
+        \item Visión industrial (1 ms, 512--1500 B)
+    \end{itemize}
+    \item \textbf{Fuentes probabilísticas:}
+    \begin{itemize}
+        \item Uniforme, Exponencial, Gaussiana, Pareto
+        \item Evalúan robustez ante variabilidad temporal
+    \end{itemize}
+    \item \textbf{Topologías de red:}
+    \begin{itemize}
+        \item Línea simple, Anillo, Malla, Árbol
+        \item Complejidad creciente y rutas alternativas
+    \end{itemize}
+\end{enumerate}
+\end{block}
+\end{frame}
+
+% SLIDE 26
+\begin{frame}{Topología de Referencia}
+\begin{center}
+    \includegraphics[width=0.65\textwidth,height=0.5\textheight,keepaspectratio]{img-010.png}
+\end{center}
+\vspace{-0.3em}
+\begin{center}
+\small Figure: Red de referencia para perfiles de tráfico y fuentes probabilísticas (8 clientes + 1 servidor)
+\end{center}
+\vspace{0.3em}
+\begin{itemize}
+    \item Utilizada en escenarios de perfiles y distribuciones
+    \item Permite aislar efecto de dinámica temporal
+    \item Parámetros idénticos, variando solo tráfico/distribución
+\end{itemize}
+\end{frame}
+
+% SLIDE 27
+\begin{frame}{Distribuciones Probabilísticas de Offsets}
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{img-012.png}
+\end{center}
+\vspace{-0.5em}
+\begin{center}
+\small (a) Exponencial
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{center}
+    \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{img-014.png}
+\end{center}
+\vspace{-0.5em}
+\begin{center}
+\small (b) Gaussiana
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 28
+\begin{frame}{Topologías Evaluadas}
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\begin{center}
+    \includegraphics[width=0.85\textwidth,height=0.32\textheight,keepaspectratio]{img-020.png}\\
+    \scriptsize (a) Línea simple (base)
+\end{center}
+\vspace{0.3em}
+\begin{center}
+    \includegraphics[width=0.85\textwidth,height=0.32\textheight,keepaspectratio]{img-022.png}\\
+    \scriptsize (c) Malla (redundancia)
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{center}
+    \includegraphics[width=0.85\textwidth,height=0.32\textheight,keepaspectratio]{img-024.png}\\
+    \scriptsize (b) Anillo (5 switches)
+\end{center}
+\vspace{0.3em}
+\begin{center}
+    \includegraphics[width=0.85\textwidth,height=0.32\textheight,keepaspectratio]{img-026.png}\\
+    \scriptsize (d) Árbol (7 switches)
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 29
+\begin{frame}{Resultados: Perfiles de Tráfico Determinista}
+\vspace{-0.3em}
+\begin{center}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+\textbf{Perfil} & \textbf{Tramas} & \textbf{Latencia ($\mu$s)} & \textbf{Tiempo (ms)} \\
+\midrule
+Control Movimiento (CM) & 452 & 18.2 & 1856 \\
+E/S Cíclica (ES) & 492 & 12.0 & 2050 \\
+Tráfico Seguridad (TS) & 492 & 21.1 & 3288 \\
+Visión Industrial (VI) & 170 & 66.2 & 778 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Observaciones:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item CM: Alta densidad, latencia controlada
+    \item ES: Mayor número de tramas, mejor latencia
+    \item TS: Hiperperíodos largos, mayor tiempo
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Análisis:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item ES: Payloads pequeños optimizan latencia
+    \item VI: Payloads grandes reducen densidad
+    \item TS: Hiperperíodos dominan tiempo total
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 30
+\begin{frame}{Resultados: Fuentes Probabilísticas}
+\vspace{-0.3em}
+\begin{center}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+\textbf{Distribución} & \textbf{Tramas} & \textbf{Latencia ($\mu$s)} & \textbf{Tiempo (ms)} \\
+\midrule
+Exponencial (EX) & 132 & 61.0 & 640 \\
+Gaussiana (GAU) & 125 & 60.0 & 601 \\
+Pareto (PAR) & 127 & 60.0 & 784 \\
+Uniforme (UNI) & 113 & 95.1 & 1034 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Observaciones:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item EX/GAU/PAR: Latencias similares (60--61 $\mu$s)
+    \item GAU: Menor tiempo de inferencia (601 ms)
+    \item UNI: Mayor latencia y tiempo
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Análisis:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item \textbf{Robustez ante jitter:} Sistema estable
+    \item Gaussiana: Mejor compactación temporal
+    \item Uniforme: Dispersión penaliza rendimiento
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 31
+\begin{frame}{Resultados: Variación Topológica}
+\vspace{-0.3em}
+\begin{center}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+\textbf{Topología} & \textbf{Tramas} & \textbf{Latencia ($\mu$s)} & \textbf{Tiempo (ms)} \\
+\midrule
+Línea (LIN) & 196 & 30.0 & 488 \\
+Anillo (ANI) & 134 & 63.3 & 717 \\
+Malla (MAL) & 139 & 57.3 & 733 \\
+Árbol (AR) & 126 & 60.0 & 701 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.5em}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Observaciones:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item LIN: 30 $\mu$s, 488 ms (referencia base)
+    \item ANI: Mayor latencia por ciclos
+    \item MAL: Redundancia con overhead moderado
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Análisis:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Línea: Sin alternativas de ruta
+    \item Anillo: Ciclos generan empates
+    \item Malla: Reparto de carga efectivo
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 32
+\begin{frame}{Visualización: Schedule y GCL}
+\begin{center}
+    \includegraphics[width=0.85\textwidth,height=0.75\textheight,keepaspectratio]{img-028.png}
+\end{center}
+\end{frame}
+
+% SLIDE 33
+\begin{frame}{Análisis de Complejidad Computacional}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Complejidad GatingDRL:}
+\vspace{-0.5em}
+\[
+T(K_{ops}) = \Theta\left(K_{ops}^2 \cdot I_{\text{avg}} \cdot \frac{H}{P_{\min}}\right)
+\]
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item $K_{ops} = \sum_f S_f K_f$ (Polinomial vs. NP-completo)
+    \item Selección: $O(F)$, Verif.: $O(K_{ops})$, Conflictos: $\leq$ 16 iter.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Comparación:}
+\textbf{ILP/SMT:} Exponencial (minutos a horas)\\
+\textbf{Heurísticas:} Polinomial (segundos, sin garantías)\\
+\textbf{GatingDRL:} $O(K^2)$ (0.6--3.3 s, viable tiempo real)
+\end{block}
+\begin{block}{Ejemplo típico:}
+$F = 30$, $\bar{S} = 2$, $I_{\text{avg}} = 1.8$ $\rightarrow$ 25,920 ops $\rightarrow$ $\approx$ 0.26 ms
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% SLIDE 34
+\begin{frame}{Comparación con Estado del Arte}
+\begin{center}
+\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Método} & \textbf{Complejidad} & \textbf{Runtime} & \textbf{Latencia} & \textbf{Escal.} \\
+\midrule
+ILP [4] & NP-completo & 0--160 s & -- & Baja \\
+SMT [5] & NP-completo & 0.01--36000 s & -- & Baja \\
+GRASP [?] & Polinomial & 21--534 s & 1000--7000 $\mu$s & Media \\
+Tabú [?] & Polinomial & 0--11520 s & -- & Media \\
+DRL [2] & Aprox. polinomial & -- & 5--7 $\mu$s & Alta \\
+RL+PSO [?] & Híbrido & 570--750 s & 2000--6000 $\mu$s & Alta \\
+\textbf{GatingDRL} & $\mathbf{O(K^2)}$ & \textbf{0.6--3.3 s} & \textbf{11--66 $\mu$s} & \textbf{Alta} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{block}{Ventajas de GatingDRL}
+\footnotesize
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Complejidad polinomial explícita / Tiempos de inferencia en segundos
+    \item Latencias competitivas / Reconfiguración online / Adaptabilidad sin reentrenamiento
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ============================================
+% SECCIÓN 5: CONCLUSIONES
+% ============================================
+\section{Conclusiones}
+
+% SLIDE 35
+\begin{frame}{Conclusiones Principales}
+\begin{enumerate}
+    \item \textbf{Reducción de complejidad computacional}
+    \begin{itemize}
+        \item De NP-completo exponencial a $O(K^2)$ polinomial
+        \item Inferencia: 0.6--3.3 segundos vs. minutos/horas de ILP
+        \item Viable para reconfiguración online
+    \end{itemize}
+    \item \textbf{Calidad de scheduling mantenida}
+    \begin{itemize}
+        \item Latencias: 11--66 $\mu$s (compatibles con requisitos industriales)
+        \item Sin violaciones de restricciones IEEE 802.1Qbv
+        \item Alta tasa de completitud de flujos
+    \end{itemize}
+    \item \textbf{Robustez y adaptabilidad}
+    \begin{itemize}
+        \item Manejo efectivo de jitter (4 distribuciones)
+        \item Escalabilidad en topologías complejas (línea, anillo, malla, árbol)
+        \item Ajuste dinámico de guard bands por perfil de tráfico
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+% SLIDE 36
+\begin{frame}{Contribuciones Clave}
+\small
+\begin{block}{1. Framework DRL para TSN}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Maskable PPO con máscaras de acción para restricciones
+    \item Arquitectura modular en 4 capas / Exportación automática a GCL y OMNeT++
+\end{itemize}
+\end{block}
+\begin{block}{2. Representación del estado avanzada}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Extractor vectorial con codificación Fourier + bloques residuales
+    \item Extractor HATS opcional: GATv2 + Transformer / Estado compacto 28 dim
+\end{itemize}
+\end{block}
+\begin{block}{3. Validación exhaustiva}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item 3 dimensiones: perfiles, distribuciones, topologías
+    \item Simulación OMNeT++/INET (IEEE 802.1Qbv) / Visualización interactiva
+\end{itemize}
+\end{block}
+\end{frame}
+
+% SLIDE 37
+\begin{frame}{Limitaciones y Trabajo Futuro}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Limitaciones identificadas:}
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item Umbral crítico $<$ 100 $\mu$s (Control de movimiento 31 $\mu$s no converge)
+    \item Degradación con payloads muy grandes
+    \item Overhead en hiperperíodos largos
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Trabajo futuro:}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+    \item Hardware embebido (FPGA, SoC)
+    \item Arquitecturas multi-agente distribuidas
+    \item Atención temporal / RNN para tráfico variable
+    \item Validación: Redes vehiculares, IIoT, Automatización
+    \item Meta-aprendizaje para adaptación rápida
+\end{enumerate}
+\end{block}
+\end{column}
+\end{columns}
+\begin{block}{Impacto}
+GatingDRL sienta las bases para sistemas inteligentes de scheduling TSN, combinando eficiencia, flexibilidad y escalabilidad.
+\end{block}
+\end{frame}
+
+% SLIDE 38
+\begin{frame}{Resumen de Resultados}
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+\textbf{Aspecto} & \textbf{Métodos Tradicionales} & \textbf{GatingDRL} \\
+\midrule
+Complejidad & NP-completo (exponencial) & $O(K^2)$ (polinomial) \\
+Runtime & Minutos a horas & 0.6--3.3 segundos \\
+Latencia & Variable (5--7000 $\mu$s) & 11--66 $\mu$s \\
+Escalabilidad & Limitada & Alta \\
+Adaptabilidad & Requiere recálculo total & Reconfiguración online \\
+Garantías & Óptimo (ILP) / Ninguna (heur.) & Heurística aprendida \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{block}{Logros principales}
+\begin{itemize}
+    \item \textbf{Eficiencia:} Reducción drástica de tiempo computacional
+    \item \textbf{Calidad:} Latencias competitivas con métodos exactos
+    \item \textbf{Flexibilidad:} Adaptación a múltiples escenarios sin reentrenamiento
+    \item \textbf{Viabilidad:} Implementación práctica en entornos industriales
+\end{itemize}
+\end{block}
+\end{frame}
+
+% SLIDE 39
+\begin{frame}{Referencias Principales}
+\footnotesize
+\begin{itemize}
+    \item IEEE 802.1Qbv-2015, IEEE Standard for Local and metropolitan area networks -- Bridges and Bridged Networks -- Amendment 25: Enhancements for Scheduled Traffic.
+    \item Yang et al., Deep Reinforcement Learning for Joint Routing and Scheduling in Time-Sensitive Networks, 2022.
+    \item Min et al., Categorical Deep Q-Network for TSN Scheduling, 2023.
+    \item Nayak et al., TSSDN: A Software-Defined Networking Framework for Time-Sensitive Networking, 2018.
+    \item Craciunas et al., Combined Task- and Network-level Scheduling for Distributed Time-Triggered Systems, 2016.
+    \item Schulman et al., Proximal Policy Optimization Algorithms, 2017.
+\end{itemize}
+\end{frame}
+
+% SLIDE 40
+\begin{frame}[plain]
+\begin{center}
+\vspace{2cm}
+{\Huge\textcolor{UniBlue}{Gracias}}
+\vspace{2cm}
+\end{center}
+\end{frame}
+
+% ============================================
+% ANEXOS
+% ============================================
+
+% SLIDE 41
+\begin{frame}{Anexo: Repositorio del Proyecto}
+\begin{center}
+\vspace{1cm}
+{\Large\textbf{Código Fuente del Proyecto}}
+
+\vspace{1.5cm}
+
+{\large\url{https://github.com/pazussa/gatingdrl}}
+
+\vspace{1cm}
+\end{center}
+\end{frame}
+
+% SLIDE 42
+\begin{frame}{Anexo: Modelo de Tráfico TT}
+\begin{block}{Características del tráfico Time-Triggered}
+\begin{itemize}
+    \item Generación cíclica con período fijo $P_f$
+    \item Tamaño máximo predefinido $L_f$
+    \item Desfase inicial $o_f$ calculado durante scheduling
+    \item Jitter controlado $\approx$ 1 $\mu$s
+\end{itemize}
+\end{block}
+
+\begin{align}
+H &= \text{lcm}\{P_f : f \in F\} \\
+K_f &= \frac{H}{P_f} \quad \text{(copias de flujo } f \text{ en hiperperíodo)}
+\end{align}
+
+\begin{itemize}
+    \item El schedule se repite cada $H$ microsegundos
+    \item Todos los flujos sincronizados al inicio del hiperperíodo
+    \item Configuración parametrizable según dominio de aplicación
+\end{itemize}
+\end{frame}
+
+% SLIDE 43
+\begin{frame}{Anexo: Detalles de Implementación}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Stack de software:}
+\begin{itemize}
+    \item Python 3.12.7
+    \item PyTorch 2.6.0
+    \item Stable-Baselines3 2.6.0
+    \item PyTorch Geometric 2.6.1
+    \item Gymnasium 1.1.1
+    \item NetworkX 3.3
+    \item NumPy 1.26.4
+    \item Pandas 2.2.3
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Características técnicas:}
+\begin{itemize}
+    \item Entorno compatible con Gymnasium
+    \item Extractor de features personalizado
+    \item Máscaras de acción dinámicas
+    \item Curriculum learning adaptativo
+    \item Entrenamiento paralelo (8 workers)
+    \item Exportación automática a OMNeT++
+    \item Visualización interactiva HTML
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+
+\vspace{0.5em}
+
+\textbf{Repositorio:} Código disponible tras sustentación (pendiente publicación)
+\end{frame}
+
+% SLIDE 44
+\begin{frame}{Anexo: Métricas de Entrenamiento}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Métricas de scheduling:}
+\begin{itemize}
+    \item Makespan: Tiempo total de schedule
+    \item Tasa de completitud: Proporción de flujos completados
+    \item Retardo promedio: Latencia media extremo a extremo
+    \item Utilización de enlace: Fracción de tiempo ocupado
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Métricas de RL:}
+\begin{itemize}
+    \item Recompensa por episodio: Acumulada en cada trayectoria
+    \item Longitud de episodio: Número de pasos hasta terminación
+    \item Tasa de éxito: Proporción de episodios sin violaciones
+    \item Pérdida de política: Error en actualización del actor
+    \item Pérdida de valor: Error en estimación del crítico
+    \item Varianza explicada: Calidad de predicción del crítico
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

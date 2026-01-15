@@ -1,0 +1,79 @@
+Ajustes a las diapositivas, tomando como indice el numero que está de subindice 1/42, 2/42 etc:
+
+Diapositiva 1: No puede ir octubre 31, debe ir Enero, 2026
+Eliminar nombre GatingDRL
+
+
+- colocar a la derecha abajo en el espacio la imagen: img-000.jpg
+
+2: Agrandar la imagen de la derecha solo un poquito
+4: poner: en Oportunidad: Desarrollar un enfoque de aprendizaje que:
+Reduzca complejidad computacional
+Mantenga calidad de scheduling
+
+5: Quitar  las contribuciones principales  y ahí van los objetivos específicos:  • Diseñar un algoritmo de RL para reducir la complejidad computacional scheduling en TSN.
+• Implementar el algoritmo de RL propuesto.
+
+• Evaluar el algoritmo de RL propuesto para el scheduling en TSN, en términos de comple-
+jidad computacional, escalabilidad y latencia.
+
+7: agregar a las características: Validaci ́on en OMNeT++/INET. y a la derecha no va esa imagen, va la img-002
+
+8: Esa no es la imagen, ahí va la imagen img-003.png
+9: a la derecha esa no es la imagen, ahí va la imagen  img-004.png
+
+11: Mantener el texto que estaba originalmente, ahí está resumido.
+
+14: mantener el testo que estaba en esa parte:
+
+Extractor HATS (opcional)
+GATv2 (3 capas) + Transformer (4 capas) + contexto escalar → 512 dim
+
+- la de la derecha no es la imagen, la imagen es: img-006.png, y se llama Figure: Extractor vectorial con codificación sinusoidal
+
+15: falta la parte de que va un Contexto escalar: Atributos agregados (64 dim)
+
+16: Falta esta información:
+able: Vector de estado (28 dimensiones totales)
+Ordenamiento: mayor espera → mayor urgencia → menor carga
+Todos los valores en [0,1]
+
+17: falta el subíndice de la tabla: Table: Espacio de acción discreto tridimensional
+complementar: Desactivan acciones inviables (e.g., guard bands altos en primer hop)
+
+18: mantener información:
+Bonificaci ́on por flujo completado: rflow = +2
+Bonificaci ́on por episodio exitoso: rep = 5c (con c = curriculum)
+Penalizaci ́on por violaci ́on: r = −1 (termina episodio)
+Objetivos de la recompensa
+1 Minimizar bandas de guarda
+2 Priorizar flujos urgentes, cortos y ligeros
+3 Maximizar completitud de flujos
+
+19: Mantener información: 
+Componentes Clave:
+1 Actor-cr ́ıtico compartido
+Mismo extractor de features
+Distribuciones categ ́oricas
+2 M ́ascaras din ́amicas
+Recalculadas cada paso
+P ́erdida PPO solo en v ́alidas
+3 Curriculum adaptativo
+Inicia con 25% de flujos
++5% tras 3  ́exitos
+Estabiliza gradientes
+4 Inferencia determin ́ıstica
+arg max pol ́ıtica
+Fallback FIFO
+
+20: El algoritmo no está completo, conservar el original.
+
+20-24: conservar información original, no resumir ni quitar ni una letra
+
+25: faltan dos imágenes abajo: la img 16 y la 18
+31: Agrandar imágen
+32-37: conservar información original
+42: conservar información original
+
+
+Agregar una diapositiva con el cumplimiento de los objetivos, donde sea pertinente
