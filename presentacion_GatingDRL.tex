@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 
 % ============================================
 % TEMA METROPOLIS - Plantilla profesional
@@ -26,32 +26,45 @@
 \graphicspath{{images/}}
 
 % Paleta académica profesional
-\definecolor{DeepNavy}{HTML}{0B2F4A}
-\definecolor{SlateGray}{HTML}{3C4655}
-\definecolor{AccentTeal}{HTML}{0D9488}
-\definecolor{AccentAmber}{HTML}{E39B00}
-\definecolor{SoftSand}{HTML}{F5F1E8}
+\definecolor{DeepNavy}{HTML}{07182D}
+\definecolor{SlateGray}{HTML}{2E333B}
+\definecolor{AccentTeal}{HTML}{0A6C65}
+\definecolor{AccentAmber}{HTML}{BF7A00}
+\definecolor{SoftSand}{HTML}{F0EDE5}
+% Variante para encabezados y cajas (más seria y académica)
+\definecolor{InkBlue}{HTML}{0B1F32}
+\definecolor{FoggyGray}{HTML}{E4E2DA}
+\definecolor{PineGreen}{HTML}{1F4A47}
 
 % Colores utilizados en el contenido
-\definecolor{SuccessGreen}{HTML}{0D9488}
-\definecolor{WarnOrange}{HTML}{E39B00}
-\definecolor{UniBlue}{HTML}{0B2F4A}
-\definecolor{BoxBlue}{HTML}{15314C}
+\definecolor{SuccessGreen}{HTML}{0A6C65}
+\definecolor{WarnOrange}{HTML}{BF7A00}
+\definecolor{UniBlue}{HTML}{07182D}
+\definecolor{BoxBlue}{HTML}{1F4A47}
 
 % Ajustes de color para la interfaz beamer
 \setbeamercolor{normal text}{fg=SlateGray,bg=white}
-\setbeamercolor{structure}{fg=DeepNavy}
+\setbeamercolor{structure}{fg=InkBlue}
 \setbeamercolor{alerted text}{fg=AccentAmber}
-\setbeamercolor{frametitle}{fg=DeepNavy,bg=SoftSand}
-\setbeamercolor{title}{fg=DeepNavy}
+\setbeamercolor{frametitle}{fg=InkBlue,bg=FoggyGray}
+\setbeamercolor{title}{fg=InkBlue}
 \setbeamercolor{subtitle}{fg=SlateGray}
-\setbeamercolor{section in toc}{fg=DeepNavy}
+\setbeamercolor{section in toc}{fg=InkBlue}
 \setbeamercolor{subsection in toc}{fg=SlateGray}
-\setbeamercolor{progress bar}{fg=AccentTeal,bg=SoftSand}
-\setbeamercolor{block title}{fg=DeepNavy,bg=SoftSand}
-\setbeamercolor{block body}{fg=SlateGray,bg=SoftSand!60}
-\setbeamercolor{itemize item}{fg=AccentTeal}
+\setbeamercolor{progress bar}{fg=PineGreen,bg=FoggyGray}
+\setbeamercolor{block title}{fg=InkBlue,bg=FoggyGray}
+\setbeamercolor{block body}{fg=SlateGray,bg=FoggyGray!70}
+\setbeamercolor{itemize item}{fg=PineGreen}
 \setbeamercolor{itemize subitem}{fg=AccentAmber}
+
+% Margen y compactación para aprovechar mejor el espacio
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+\addtobeamertemplate{itemize/enumerate body begin}{}{
+    \setlength{\itemsep}{3pt}}
+\addtobeamertemplate{itemize/enumerate subbody begin}{}{
+    \setlength{\itemsep}{2pt}}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
 
 % Información del documento
 \title[GatingDRL]{A Reinforcement Learning--Based Approach\\ for Scheduling Time-Sensitive Networks}
